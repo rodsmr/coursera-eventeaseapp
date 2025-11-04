@@ -1,0 +1,42 @@
+@page "/events"
+
+@using EventEaseApp.Components
+@using EventEaseApp.Models
+@using Microsoft.AspNetCore.Components.Forms
+
+<h2>Event List</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Location</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var evt in listEvent)
+        {
+            <tr>
+                <td>
+                    <InputText @bind-Value="evt.Name" class="form-control" />
+                </td>
+                <td>
+                    <InputDate @bind-Value="evt.Date" class="form-control" />
+                </td>
+                <td>
+                    <InputText @bind-Value="evt.Location" class="form-control" />
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<EventModel> listEvent = new()
+    {
+        new EventModel { Name = "Blazor Conference", Date = new DateTime(2025, 11, 4), Location = "Seattle, WA" },
+        new EventModel { Name = "Tech Meetup", Date = new DateTime(2025, 12, 10), Location = "New York, NY" },
+        new EventModel { Name = "Developer Summit", Date = new DateTime(2026, 1, 15), Location = "San Francisco, CA" }
+    };
+}
